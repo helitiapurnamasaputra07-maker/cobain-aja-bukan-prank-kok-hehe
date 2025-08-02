@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>naik gunung bareng ga sii broo?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to top, #d6f0ff, #ffffff);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-image: url('https://i.ibb.co/BzBGWDk/mountain-bg.png');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 100px;
+      opacity: 0.8;
+      animation: moveCloud 60s linear infinite;
+    }
+
+    @keyframes moveCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(120vw); }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 1.6em;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    input, select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-family: 'Quicksand';
+      font-size: 1em;
+      width: 80%;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 10px 25px;
+      border: none;
+      background-color: #79c2d0;
+      color: white;
+      font-size: 1em;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #5ab0bf;
+    }
+  </style>
+</head>
+<body>
+
+<img src="94f4e9308be797de367cb7c7e6b6749c.png" alt="cloud" class="cloud">
+
+<div class="container">
+  <h1>kalau suatu hari nanti bisa naik gunung bareng kamu...</h1>
+  <p>pilih dong kapan kira-kira kamu bisa diajak naik bareng 🏔️✨</p>
+
+  <label for="tanggal">pilih tanggal:</label>
+  <input type="date" id="tanggal">
+
+  <label for="waktu">pilih waktu:</label>
+  <select id="waktu">
+    <option value="pagi">pagi (biar dapat sunrise bareng)</option>
+    <option value="siang">siang (bisa sambil ngeluh capek bareng 😆)</option>
+    <option value="sore">sore (biar adem suasananya, kayak kamu)</option>
+    <option value="malam">malam (bintang, dan cerita pelan-pelan)</option>
+  </select>
+
+  <button onclick="showThanks()">selesai</button>
+  <br><br>
+  <button onclick="nextPage()">lanjutttt ➡️</button>
+</div>
+
+<script>
+  function showThanks() {
+    alert("makasii udah milih. tapi tenang aja, aku nggak maksa kamu naik gunung kok 😄 yang penting kamu tahu, aku pengen punya kenangan bareng kamu, entah sebagai apa nanti.");
+  }
+
+  function nextPage() {
+    window.location.href = "page3.html"; // Pastikan file ini ada
+  }
+</script>
+
+</body>
+</html>

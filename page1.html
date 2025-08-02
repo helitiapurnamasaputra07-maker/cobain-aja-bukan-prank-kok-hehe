@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>for mala</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #fbeaff, #ccf2ff);
+      font-family: 'Quicksand', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .typing-box {
+      width: 80%;
+      max-width: 600px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .message {
+      font-size: 1.2em;
+      color: #444;
+      min-height: 120px;
+      white-space: pre-line;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('https://i.ibb.co/7z0yJ1S/stars.png') repeat;
+      animation: moveStars 100s linear infinite;
+      opacity: 0.1;
+    }
+
+    @keyframes moveStars {
+      from { background-position: 0 0; }
+      to { background-position: 1000px 1000px; }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 10px 25px;
+      border: none;
+      background-color: #ffa6d1;
+      color: white;
+      font-size: 1em;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff88c0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="typing-box">
+  <div id="message" class="message"></div>
+  <button onclick="goToNextPage()">lanjutt</button>
+</div>
+
+<script>
+  const text = `hai, malaaa
+selamat happy girl friend day (eh tapi ini cuma temenan yaaa, jangan salah paham 😏)
+bukan nembak, bukan modus, cuma sedikit pengakuan kecil…
+bahwa kamu adalah salah satu cewe yg cukup beruntung karena hari ini, di tanggal yg katanya spesial ini, kamu masuk ke pikiranku walupun ga semua orang bisa sampai segitunya sii hehehe
+sebenernya aku bukan tipe yg ikut2 an hari kayak gini, tapi ya… untukmu, bolehlah agak keluar jalur dikit, gapapa kan?
+kamu itu… anehhhh, bisa cape tapi masih sempet bercanda, bisa sok cuek tapi keliatan sayang sama banyak hal, bisa bilang “aku biasa aja kok” tapi tetep keliatan bikin beda,
+dan anehnya lagi, kamu bikin aku nyaman ngobrol padahal aku paling susah akrab sama orang (sumpah ga boong)
+tapi yaaa, jangan gr dulu, ini hanya godaan, dan kamu harus digodain, ini cuma sedikit pengakuan…dari orang yang (ga tau kenapa) tetep nyimpen tempat buat kamu di sela2 hari2 nya.
+Jadi… selamat yaaa
+hari ini bukan cuma girlfriend day biasa, tapi juga hari di mana seorang cowo sok dingin yang biasanya gak sok manis juga pengen ngucapin sesuatu yang (maybe) gak akan dia ulang lagi.
+kalau suatu saat kamu ngerasa cape, bingung, atau sekadar pengen ketawa2… ya kamu tau harus ke siapa (asal jangan pas aku lagi makan mie ayam, itu doang batasnya).
+semoga kamu tetap dapat seseorang yang bisa liat kamu sebagaimana kamu pengen dilihat dan sebagaimana kamu pengen di treat.
+tapi kalau nanti kamu nyari yang agak ngeselin, tengil, tapi tulus dan gak drama, ya… coba tebak sendiri siapa.
+Congratss 1 gf day, mal
+kamu layak dapet ucapan ini, meskipun katanya kamu bukan “gf ku (karena ya memang bukan hehe)”, tapi kamu tetap “a girl worth celebrating.”
+`;
+
+  let i = 0;
+  function typeText() {
+    if (i < text.length) {
+      document.getElementById("message").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeText, 40);
+    }
+  }
+
+  function goToNextPage() {
+    window.location.href = "page2.html"; // ganti ke halaman ketiga kamu
+  }
+
+  window.onload = typeText;
+</script>
+
+</body>
+</html>

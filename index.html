@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Girl Friend Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: #cceeff;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      top: 50px;
+      animation: moveClouds 60s linear infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes moveClouds {
+      0% { left: -300px; }
+      100% { left: 100%; }
+    }
+
+    .container {
+      text-align: center;
+      padding: 100px 20px;
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #444;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1em;
+      margin-top: 20px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #ff90b3;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff6d9c;
+    }
+
+    #greeting {
+      font-size: 1.5em;
+      margin-top: 40px;
+      color: #333;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Awan -->
+  <img src="94f4e9308be797de367cb7c7e6b6749c.png" class="cloud" style="top: 50px; left: -200px; width: 200px;" />
+  <img src="94f4e9308be797de367cb7c7e6b6749c.png" class="cloud" style="top: 120px; left: -400px; width: 250px;" />
+
+  <div class="container">
+    <h1>masukin nama kamu dulu donggg 😋</h1>
+    <input type="text" id="nameInput" placeholder="Namamu di sini..." />
+    <br />
+    <button onclick="showGreeting()">Lanjut</button>
+    <div id="greeting"></div>
+  </div>
+
+  <!-- Lagu autoplay -->
+  <audio id="bgm" loop>
+    <source src="taylor swift - mine (taylor's version) (sped up)  accelo-sound.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Jejak hati -->
+  <canvas id="heartCanvas"></canvas>
+
+  <script>
+    function showGreeting() {
+      const name = document.getElementById("nameInput").value;
+      const greeting = document.getElementById("greeting");
+
+      if (name.trim() !== "") {
+        document.getElementById("bgm").play();
+        greeting.innerHTML = `happy girl friend day, <b>${name}</b>!<br><span style="font-size: 0.9em;">(eh tapi ini teman loh ya, bukan nembak 😏)</span>`;
+        setTimeout(() => {
+          window.location.href = "page1.html"; // arahkan ke halaman berikutnya
+        }, 2500);
+      }
+    }
+
+    // Heart Trail Animation
+    const canvas = document.getElementById("heartCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let hearts = [];
+
+    function Heart(x, y) {
+      this.x = x;
+      this.y = y;
+      this.size = Math.random() * 8 + 2;
+      this.opacity = 1;
+      this.speedY = Math.random() * -1 - 0.5;
+    }
+
+    Heart.prototype.update = function () {
+      this.y += this.speedY;
+      this.opacity -= 0.01;
+    };
+
+    Heart.prototype.draw = function () {
+      ctx.globalAlpha = this.opacity;
+      ctx.fillStyle = "#ff5c93";
+      ctx.beginPath();
+      ctx.moveTo(this.x, this.y);
+      ctx.bezierCurveTo(this.x + this.size, this.y - this.size, this.x + this.size * 2, this.y + this.size, this.x, this.y + this.size * 2);
+      ctx.bezierCurveTo(this.x - this.size * 2, this.y + this.size, this.x - this.size, this.y - this.size, this.x, this.y);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    };
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hearts.forEach((heart, index) => {
+        heart.update();
+        heart.draw();
+        if (heart.opacity <= 0) hearts.splice(index, 1);
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("mousemove", function (e) {
+      for (let i = 0; i < 3; i++) {
+        hearts.push(new Heart(e.clientX, e.clientY));
+      }
+    });
+
+    animate();
+  </script>
+</body>
+</html>
